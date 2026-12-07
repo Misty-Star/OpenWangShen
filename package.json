@@ -1,0 +1,61 @@
+{
+  "name": "wangshen",
+  "version": "0.1.0",
+  "description": "面向 AI Agent 与本地终端的开源校招网申（WangShen）自动化引擎：基于可溯源本地 SQLite 个人档案与持久化 Chromium 完成北森、Moka 等网申表单填写与复核",
+  "license": "Apache-2.0",
+  "type": "module",
+  "bin": {
+    "wangshen": "dist/cli.mjs"
+  },
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Misty-Star/OpenWangShen.git"
+  },
+  "homepage": "https://github.com/Misty-Star/OpenWangShen#readme",
+  "bugs": {
+    "url": "https://github.com/Misty-Star/OpenWangShen/issues"
+  },
+  "keywords": [
+    "campus-recruiting",
+    "wangshen",
+    "xiaozhao",
+    "autofill",
+    "ai-agent",
+    "playwright",
+    "beisen",
+    "moka",
+    "cli"
+  ],
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "AGENTS.md",
+    "CLAUDE.md",
+    "AGENTS.local.example.md",
+    ".env.example",
+    "skills/wangshen"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.ts",
+    "coverage": "node --import ./scripts/browser-coverage.mjs --experimental-test-coverage --test-coverage-include='src/*.ts' --test-coverage-lines=80 --test test/*.test.ts",
+    "build": "node ./scripts/build-cli.mjs",
+    "prepack": "npm run build"
+  },
+  "dependencies": {
+    "csv-parse": "^7.0.3",
+    "jsqr": "1.4.0",
+    "playwright": "^1.65.1",
+    "playwright-extra": "^4.3.6",
+    "pngjs": "7.0.0",
+    "puppeteer-extra-plugin-stealth": "^2.11.2",
+    "qrcode-generator": "2.0.4"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "prettier": "^3.10.1"
+  }
+}

@@ -1,0 +1,14 @@
+node_modules/
+.env
+coverage/
+dist/
+__pycache__/
+*.py[cod]
+*.tgz
+*.csv
+*.sqlite*
+.wangshen/
+zhiwukong-session.json
+zhiwukong-session.json.*
+AGENTS.local.md
+resume
